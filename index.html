@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bebo — Brand Partnership Lead Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --parchment:   #F2EBD9;
+    --cream:       #EDE3CC;
+    --linen:       #E4D8BE;
+    --bark:        #8C6D46;
+    --bark-light:  #B8966A;
+    --bark-dark:   #5C4526;
+    --soil:        #3D2B1A;
+    --moss:        #5A6840;
+    --moss-light:  #7C8F5A;
+    --sand:        #C4A96E;
+    --terracotta:  #B5613A;
+    --muted:       #7A6A55;
+    --border:      #D0BFA0;
+    --border-dark: #B8A07A;
+    --white:       #FAF6EE;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--parchment);
+    color: var(--soil);
+    min-height: 100vh;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    background: var(--parchment);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 22px;
+    letter-spacing: .18em;
+    color: var(--soil);
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--bark); }
+
+  .header-tag {
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 5vw, 4rem) 2.5rem;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--bark);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.18;
+    color: var(--soil);
+    margin-bottom: 1.1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--bark);
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 0;
+    min-height: calc(100vh - 62px);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    main { grid-template-columns: 1fr; }
+    .results-panel { border-left: none; border-top: 1px solid var(--border); }
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--cream);
+    border-right: 1px solid var(--border);
+    padding: 2rem 1.75rem;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.75rem;
+    font-weight: 400;
+  }
+
+  .field { margin-bottom: 1.3rem; }
+
+  .field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--bark-dark);
+    margin-bottom: .45rem;
+    font-weight: 400;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 9px 13px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--soil);
+    appearance: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238C6D46' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+    cursor: pointer;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--bark);
+    box-shadow: 0 0 0 3px rgba(140,109,70,.1);
+  }
+
+  .field textarea { resize: vertical; min-height: 72px; line-height: 1.6; }
+
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--bark-light); opacity: .7; }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .divider-line {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.4rem 0;
+  }
+
+  /* ── RUN BUTTON ── */
+  .run-btn {
+    width: 100%;
+    padding: 13px 20px;
+    background: var(--bark-dark);
+    color: var(--parchment);
+    border: none;
+    border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    margin-top: .5rem;
+  }
+  .run-btn:hover:not(:disabled) { background: var(--soil); }
+  .run-btn:active:not(:disabled) { transform: scale(.985); }
+  .run-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  /* ── RESULTS PANEL ── */
+  .results-panel {
+    background: var(--parchment);
+    padding: 2rem clamp(1.5rem, 4vw, 3rem);
+    overflow-y: auto;
+  }
+
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .results-title {
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .count-pill {
+    background: var(--bark);
+    color: var(--white);
+    font-size: 11px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    letter-spacing: .08em;
+    font-weight: 400;
+  }
+
+  .export-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .ghost-btn {
+    padding: 7px 16px;
+    border: 1px solid var(--border-dark);
+    border-radius: 2px;
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--bark-dark);
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .ghost-btn:hover { background: var(--bark-dark); color: var(--white); }
+
+  /* ── EMPTY / STATUS ── */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+  }
+  .empty-state .ornament {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: .4;
+    display: block;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .empty-state p { font-size: 15px; line-height: 1.75; font-weight: 300; }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--bark);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .pulse-ring {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--bark);
+    animation: ringpulse 1.2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes ringpulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.5); opacity: .3; }
+  }
+
+  /* ── NOTICE ── */
+  .notice {
+    background: var(--linen);
+    border-left: 2px solid var(--sand);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 1.4rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* ── LEAD CARD ── */
+  .lead-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 1.3rem 1.4rem;
+    margin-bottom: 10px;
+    transition: border-color .2s, box-shadow .15s;
+    animation: fadeup .35s ease both;
+  }
+  .lead-card:hover { border-color: var(--bark-light); }
+
+  @keyframes fadeup {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .lead-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: .8rem;
+  }
+
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--linen);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--bark-dark);
+    flex-shrink: 0;
+    font-style: italic;
+  }
+
+  .lead-name {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--soil);
+    line-height: 1.2;
+  }
+  .lead-title {
+    font-size: 13px;
+    color: var(--bark);
+    letter-spacing: .04em;
+    margin-top: 1px;
+  }
+  .lead-company {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 1px;
+    font-style: italic;
+  }
+
+  .confidence {
+    margin-left: auto;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-weight: 400;
+  }
+  .conf-high { background: #EAF0E2; color: #3D5028; border: 1px solid #C0CFA8; }
+  .conf-med  { background: #F4EDDF; color: #6B4E1C; border: 1px solid #D8C4A0; }
+
+  .lead-why {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: .9rem;
+    padding-left: 54px;
+  }
+
+  .lead-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-left: 54px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    padding: 4px 11px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: .03em;
+  }
+
+  .chip-email { border-color: #C8B090; color: var(--bark-dark); background: #F7F0E5; }
+  .chip-li    { border-color: #A8BF9A; color: #3D5028; background: #EEF3E8; }
+  .chip-source{ border-color: #C0BCAF; color: var(--muted); background: var(--linen); }
+
+  .chip a     { color: inherit; text-decoration: none; }
+  .chip a:hover { text-decoration: underline; }
+
+  .chip svg   { width: 11px; height: 11px; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.2rem clamp(1.5rem, 5vw, 4rem);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .08em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--cream);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Be<span>b</span>o</div>
+  <div class="header-tag">Brand Partnership Lead Generator</div>
+</header>
+
+<!-- HERO (shown only on first load) -->
+<div class="hero" id="heroBlock">
+  <p class="hero-eyebrow">Intelligent prospecting</p>
+  <h1>Find the right people<br/>for your <em>brand partnerships</em></h1>
+  <p>Bebo searches LinkedIn, company directories, Crunchbase, press releases, and more to surface real decision-makers — with emails, profiles, and context.</p>
+</div>
+
+<main>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Search Parameters</div>
+
+    <div class="field">
+      <label>Industry / Sector</label>
+      <input id="industry" type="text" placeholder="e.g. fitness, fintech, beauty, SaaS"/>
+    </div>
+
+    <div class="field">
+      <label>Company type</label>
+      <input id="comptype" type="text" placeholder="e.g. D2C brand, Series B startup"/>
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label>Location</label>
+        <input id="location" type="text" placeholder="e.g. US, UK, EU"/>
+      </div>
+      <div class="field">
+        <label>Leads</label>
+        <select id="count">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="15">15</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Role to target</label>
+      <select id="role">
+        <optgroup label="Partnerships">
+          <option>Head of Partnerships</option>
+          <option>Brand Partnerships Manager</option>
+          <option>Partnership Development Lead</option>
+          <option>VP of Partnerships</option>
+          <option>Strategic Alliances Manager</option>
+        </optgroup>
+        <optgroup label="Growth & Marketing">
+          <option>Growth Manager</option>
+          <option>CMO</option>
+          <option>VP of Marketing</option>
+          <option>Marketing Director</option>
+          <option>Influencer Marketing Manager</option>
+          <option>Co-marketing Manager</option>
+        </optgroup>
+        <optgroup label="HR & People">
+          <option>Head of HR</option>
+          <option>HR Director</option>
+          <option>People & Culture Lead</option>
+          <option>Talent Acquisition Manager</option>
+          <option>Chief People Officer</option>
+          <option>HR Business Partner</option>
+        </optgroup>
+        <optgroup label="Business Development">
+          <option>Business Development Manager</option>
+          <option>Head of Business Development</option>
+          <option>VP of Business Development</option>
+          <option>Account Executive</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Sources to search</label>
+      <select id="sources">
+        <option value="all">All sources (recommended)</option>
+        <option value="linkedin">LinkedIn focused</option>
+        <option value="directories">Company directories + Crunchbase</option>
+        <option value="press">Press, news &amp; conference speakers</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Extra filters</label>
+      <textarea id="extra" placeholder="e.g. works with influencers, raised funding 2024, B2B focus, active on Twitter..."></textarea>
+    </div>
+
+    <hr class="divider-line"/>
+
+    <button class="run-btn" id="runBtn" onclick="findLeads()">Search for Leads</button>
+  </aside>
+
+  <!-- RESULTS -->
+  <section class="results-panel">
+    <div id="resultsArea">
+      <div class="empty-state">
+        <span class="ornament">&#8767;</span>
+        <p>Configure your search on the left<br/>and press <em>Search for Leads</em> to begin.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Bebo — Brand Partnership Intelligence</span>
+  <span>Verify all emails before outreach · bebo.co</span>
+</footer>
+
+<script>
+let allLeads = [];
+
+const ANTHROPIC_API_KEY = ""; /* ← paste your key here, or use env injection */
+
+const SOURCES_PROMPT = {
+  all: `Search across ALL of these sources to find verified leads:
+  1. LinkedIn (linkedin.com/in/...) — job titles, company pages, posts
+  2. Company "About / Team" pages on their official websites
+  3. Crunchbase (crunchbase.com) — founders, executives, team pages
+  4. AngelList / Wellfound — startup team profiles
+  5. Twitter/X bios mentioning the role or company
+  6. Industry conference speaker lists and event pages
+  7. Press releases quoting the person in this role
+  8. Industry directories (e.g. Built In, INC 5000 profiles)
+  9. Podcast guest appearances or interview pages
+  10. GitHub or personal portfolio pages if relevant`,
+  linkedin: `Focus on LinkedIn profiles, company LinkedIn pages, and LinkedIn posts mentioning the role.`,
+  directories: `Focus on Crunchbase company pages, AngelList/Wellfound team listings, company "About" or "Team" website pages, and INC 5000 / Built In company profiles.`,
+  press: `Focus on press releases quoting the person, industry conference speaker bios, podcast guest pages, and news articles mentioning the person in this role.`
+};
+
+async function findLeads() {
+  const industry = document.getElementById('industry').value.trim();
+  const comptype = document.getElementById('comptype').value.trim();
+  const role     = document.getElementById('role').value;
+  const location = document.getElementById('location').value.trim();
+  const count    = document.getElementById('count').value;
+  const extra    = document.getElementById('extra').value.trim();
+  const sources  = document.getElementById('sources').value;
+
+  if (!industry) { alert('Please enter an industry or sector.'); return; }
+
+  document.getElementById('heroBlock') && (document.getElementById('heroBlock').style.display = 'none');
+
+  const btn = document.getElementById('runBtn');
+  btn.disabled = true; btn.textContent = 'Searching…';
+
+  const area = document.getElementById('resultsArea');
+  area.innerHTML = `<div class="status-bar"><div class="pulse-ring"></div>Searching ${sources === 'all' ? 'all sources' : sources} for ${count} ${role}s in ${industry}…</div>`;
+
+  const sourceGuide = SOURCES_PROMPT[sources] || SOURCES_PROMPT.all;
+
+  const prompt = `You are an expert B2B lead researcher. Your job is to find REAL, VERIFIABLE people who hold the role "${role}" at ${comptype || 'companies'} in the ${industry} industry${location ? ', based in ' + location : ''}${extra ? ', matching: ' + extra : ''}.
+
+${sourceGuide}
+
+For each person, gather:
+- Full name (real, verifiable)
+- Exact current job title
+- Company name
+- Company website domain (e.g. acme.com)
+- LinkedIn profile URL (full URL, e.g. https://linkedin.com/in/...)
+- Work email — try to determine from: (a) direct discovery, (b) pattern from domain (firstname@domain, firstname.lastname@domain, f.lastname@domain), (c) any other public source
+- Email confidence: "high" (found directly or very confident pattern), "medium" (inferred from domain pattern), or "low" (guessed)
+- Source where you found them (e.g. "LinkedIn", "Company website", "Crunchbase", "Conference speaker list", "Press release")
+- One sentence on why they are a high-value brand partnership lead
+
+Find ${count} people. Only include people you actually find evidence of online. Do NOT invent people.
+
+Respond ONLY with a valid JSON array — no markdown, no preamble, no explanation:
+[{"name":"...","title":"...","company":"...","domain":"...","linkedin":"...","email":"...","confidence":"high|medium|low","source":"...","why":"..."}]`;
+
+  try {
+    const apiKey = ANTHROPIC_API_KEY ||
+      (typeof window !== 'undefined' && window.ANTHROPIC_API_KEY) ||
+      (typeof process !== 'undefined' && process.env && process.env.ANTHROPIC_API_KEY) || "";
+
+    const headers = { "Content-Type": "application/json" };
+    if (apiKey) headers["x-api-key"] = apiKey;
+
+    const resp = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 4000,
+        tools: [{ "type": "web_search_20250305", "name": "web_search" }],
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    const data = await resp.json();
+    if (data.error) throw new Error(data.error.message);
+
+    let text = "";
+    for (const block of (data.content || [])) {
+      if (block.type === "text") text += block.text;
+    }
+
+    const clean = text.replace(/```json|```/g, "").trim();
+    const s = clean.indexOf("["), e = clean.lastIndexOf("]");
+    if (s === -1) throw new Error("No JSON array in response");
+    allLeads = JSON.parse(clean.slice(s, e + 1));
+    renderLeads(allLeads);
+
+  } catch (err) {
+    area.innerHTML = `<div class="notice">Something went wrong: ${err.message}.<br/>Check your API key configuration and try again.</div>`;
+    console.error(err);
+  }
+
+  btn.disabled = false; btn.textContent = 'Search for Leads';
+}
+
+function initials(name) {
+  return (name || '??').split(' ').filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+}
+
+function renderLeads(leads) {
+  const area = document.getElementById('resultsArea');
+  if (!leads || !leads.length) {
+    area.innerHTML = '<div class="empty-state"><span class="ornament">&#8767;</span><p>No leads found. Try broadening your search criteria.</p></div>';
+    return;
+  }
+
+  let html = `
+    <div class="results-header">
+      <span class="results-title">Results</span>
+      <span class="count-pill">${leads.length} leads found</span>
+    </div>
+    <div class="notice">
+      Leads are sourced via AI web search. Always verify emails with Hunter.io, Apollo, or RocketReach before outreach.
+    </div>
+    <div class="export-row">
+      <button class="ghost-btn" onclick="exportCSV()">Export CSV</button>
+      <button class="ghost-btn" onclick="copyEmails()">Copy emails</button>
+      <button class="ghost-btn" onclick="copyLinkedIns()">Copy LinkedIns</button>
+    </div>`;
+
+  leads.forEach((l, i) => {
+    const av = initials(l.name);
+    const confMap = { high: 'conf-high', medium: 'conf-med', low: 'conf-med' };
+    const confClass = confMap[l.confidence] || 'conf-med';
+    const confLabel = (l.confidence || 'medium').charAt(0).toUpperCase() + (l.confidence || 'medium').slice(1) + ' confidence';
+    const liUrl = l.linkedin ? (l.linkedin.startsWith('http') ? l.linkedin : 'https://' + l.linkedin) : null;
+
+    html += `<div class="lead-card" style="animation-delay:${i * 0.04}s">
+      <div class="lead-top">
+        <div class="avatar">${av}</div>
+        <div style="flex:1;min-width:0">
+          <div class="lead-name">${l.name || '—'}</div>
+          <div class="lead-title">${l.title || ''}</div>
+          <div class="lead-company">${l.company || ''}${l.domain ? ' · ' + l.domain : ''}</div>
+        </div>
+        <span class="confidence ${confClass}">${confLabel}</span>
+      </div>
+      ${l.why ? `<div class="lead-why">${l.why}</div>` : ''}
+      <div class="lead-chips">
+        ${l.email ? `<span class="chip chip-email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+          ${l.email}
+        </span>` : ''}
+        ${liUrl ? `<span class="chip chip-li">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <a href="${liUrl}" target="_blank" rel="noopener">LinkedIn</a>
+        </span>` : ''}
+        ${l.source ? `<span class="chip chip-source">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          via ${l.source}
+        </span>` : ''}
+      </div>
+    </div>`;
+  });
+
+  area.innerHTML = html;
+}
+
+function exportCSV() {
+  if (!allLeads.length) return;
+  const rows = [['Name','Title','Company','Domain','Email','Confidence','LinkedIn','Source','Why']];
+  allLeads.forEach(l => rows.push([l.name,l.title,l.company,l.domain,l.email,l.confidence,l.linkedin,l.source,l.why]));
+  const csv = rows.map(r => r.map(v => '"' + (v||'').replace(/"/g,'""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'bebo_leads.csv';
+  a.click();
+}
+
+function copyEmails() {
+  const emails = allLeads.filter(l => l.email).map(l => l.email).join('\n');
+  navigator.clipboard.writeText(emails).then(() => alert('Emails copied!'));
+}
+
+function copyLinkedIns() {
+  const links = allLeads.filter(l => l.linkedin).map(l => l.linkedin).join('\n');
+  navigator.clipboard.writeText(links).then(() => alert('LinkedIn URLs copied!'));
+}
+</script>
+</body>
+</html>
